@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Link2, AtSign, Share2, MessageCircle, Hash, MapPin, Phone, Mail, ChevronRight, Rss } from 'lucide-react';
 
 const footerLinks = {
@@ -28,14 +29,14 @@ export default function Footer() {
             <p className="text-black/80 text-sm">Partner with ACWA Power to develop world-class energy and water projects.</p>
           </div>
           <div className="flex flex-wrap gap-4">
-            <a href="#contact"
+            <Link to="/contact"
               className="inline-flex items-center gap-2 bg-black text-white text-sm font-bold px-8 py-4 hover:bg-[#1a1a1a] transition-all group">
               Contact Us <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
-            </a>
-            <a href="#projects"
+            </Link>
+            <Link to="/projects"
               className="inline-flex items-center gap-2 border-2 border-black text-black text-sm font-bold px-8 py-4 hover:bg-black hover:text-white transition-all">
               Our Projects
-            </a>
+            </Link>
           </div>
         </div>
       </div>
@@ -93,6 +94,7 @@ export default function Footer() {
               <div className="text-white font-semibold text-xs mb-1">Headquarters</div>
               <div className="text-gray-500 text-xs leading-relaxed">
                 ACWA Power, Kingdom Tower<br />
+                P.O. Box 30582<br />
                 Riyadh, Saudi Arabia 11564
               </div>
             </div>
@@ -101,14 +103,14 @@ export default function Footer() {
             <Phone size={16} className="text-lime-400 mt-0.5 flex-shrink-0" />
             <div>
               <div className="text-white font-semibold text-xs mb-1">Phone</div>
-              <div className="text-gray-500 text-xs">+966 11 4140440</div>
+              <div className="text-gray-500 text-xs">043709400</div>
             </div>
           </div>
           <div className="flex items-start gap-3">
             <Mail size={16} className="text-lime-400 mt-0.5 flex-shrink-0" />
             <div>
               <div className="text-white font-semibold text-xs mb-1">Email</div>
-              <div className="text-gray-500 text-xs">info@acwapower.com</div>
+              <div className="text-gray-500 text-xs">info@acwapower.me</div>
             </div>
           </div>
         </div>

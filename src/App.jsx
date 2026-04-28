@@ -12,6 +12,7 @@ import SustainabilityPage from './pages/SustainabilityPage';
 import InvestorsPage from './pages/InvestorsPage';
 import MediaPage from './pages/MediaPage';
 import CareersPage from './pages/CareersPage';
+import ContactPage from './pages/ContactPage';
 
 // Who We Are Subpages
 import WhoWeAreAbout from './pages/subpages/WhoWeAreAbout';
@@ -72,6 +73,7 @@ function App() {
             <Route path="/investors" element={<InvestorsPage />} />
             <Route path="/media" element={<MediaPage />} />
             <Route path="/careers" element={<CareersPage />} />
+            <Route path="/contact" element={<ContactPage />} />
 
             {/* Subpages */}
             <Route path="/who-we-are/about" element={<WhoWeAreAbout />} />
