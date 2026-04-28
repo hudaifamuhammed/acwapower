@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: #1B1143;
+  background-color: #FFFFFF;
+  overflow-x: hidden;
+}
+
+@layer components {
+  .btn-lime {
+    @apply bg-lime-400 text-black font-semibold px-6 py-3 text-sm tracking-wide hover:bg-lime-600 transition-all duration-300;
+  }
+  .btn-outline-white {
+    @apply border border-white text-white font-semibold px-6 py-3 text-sm tracking-wide hover:bg-white hover:text-black transition-all duration-300;
+  }
+  .nav-link {
+    @apply text-white text-sm font-medium tracking-wide hover:text-lime-400 transition-colors duration-200 uppercase;
+  }
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold leading-tight;
+  }
+  .section-subtitle {
+    @apply text-sm uppercase tracking-widest font-semibold text-lime-500 mb-3;
+  }
+}
+
+/* Swiper custom */
+.swiper-pagination-bullet {
+  background: white !important;
+  opacity: 0.5 !important;
+}
+.swiper-pagination-bullet-active {
+  background: #D2F17E !important;
+  opacity: 1 !important;
+}
+
+/* Dropdown animation */
+.dropdown-enter {
+  animation: dropdownFade 0.2s ease forwards;
+}
+@keyframes dropdownFade {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Number counter */
+.stat-number {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Card hover */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* Scroll indicator */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #D2F17E;
+}
+
+/* Ticker animation */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-wrap {
+  overflow: hidden;
+}
+.ticker-content {
+  display: flex;
+  white-space: nowrap;
+  animation: ticker 30s linear infinite;
+}
