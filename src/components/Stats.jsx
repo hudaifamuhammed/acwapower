@@ -74,8 +74,7 @@ export default function Stats() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.1 * i + 0.3 }}
               className="bg-navy-900 px-6 py-8 group hover:bg-navy-800 transition-colors duration-300 cursor-default">
-              <div className="text-lime-400 font-black mb-2"
-                style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)', lineHeight: 1 }}>
+              <div className="text-lime-400 font-black mb-2 text-2xl lg:text-3xl xl:text-4xl leading-none">
                 <CountUp
                   target={stat.value}
                   suffix={stat.suffix}
