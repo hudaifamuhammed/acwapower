@@ -3,11 +3,41 @@ import { Link } from 'react-router-dom';
 import { Link2, AtSign, Share2, MessageCircle, Hash, MapPin, Phone, Mail, ChevronRight, Rss } from 'lucide-react';
 
 const footerLinks = {
-  'Who We Are': ['About ACWA Power', 'Leadership Team', 'Governance', 'Awards & Recognition', 'History'],
-  'What We Do': ['Power Generation', 'Water Desalination', 'Renewable Energy', 'Green Hydrogen', 'Asset Management'],
-  'Our Projects': ['All Projects', 'Under Development', 'Operational Assets', 'Project Map', 'Portfolio'],
-  'Sustainability': ['ESG Framework', 'Climate Action', 'Social Impact', 'Net Zero Commitment', 'ESG Reports'],
-  'Investors': ['Financial Results', 'Annual Reports', 'Shareholder Info', 'Analyst Coverage', 'IR Calendar'],
+  'Who We Are': [
+    { name: 'About ACWA Power', path: '/who-we-are/about' },
+    { name: 'Leadership Team', path: '/who-we-are/leadership' },
+    { name: 'Governance', path: '/who-we-are/governance' },
+    { name: 'Awards & Recognition', path: '/who-we-are/awards' },
+    { name: 'History', path: '/who-we-are' }
+  ],
+  'What We Do': [
+    { name: 'Power Generation', path: '/what-we-do/power' },
+    { name: 'Water Desalination', path: '/what-we-do/water' },
+    { name: 'Renewable Energy', path: '/what-we-do/renewable' },
+    { name: 'Green Hydrogen', path: '/what-we-do/hydrogen' },
+    { name: 'Asset Management', path: '/what-we-do' }
+  ],
+  'Our Projects': [
+    { name: 'All Projects', path: '/projects/all' },
+    { name: 'Under Development', path: '/projects/development' },
+    { name: 'Operational Assets', path: '/projects/operational' },
+    { name: 'Project Map', path: '/projects' },
+    { name: 'Portfolio', path: '/projects' }
+  ],
+  'Sustainability': [
+    { name: 'ESG Framework', path: '/sustainability/esg' },
+    { name: 'Climate Action', path: '/sustainability/climate' },
+    { name: 'Social Impact', path: '/sustainability/social' },
+    { name: 'Net Zero Commitment', path: '/sustainability' },
+    { name: 'ESG Reports', path: '/sustainability' }
+  ],
+  'Investors': [
+    { name: 'Financial Results', path: '/investors/financials' },
+    { name: 'Annual Reports', path: '/investors' },
+    { name: 'Shareholder Info', path: '/investors/shareholders' },
+    { name: 'Analyst Coverage', path: '/investors/analysts' },
+    { name: 'IR Calendar', path: '/investors' }
+  ],
 };
 
 const socials = [
@@ -22,7 +52,7 @@ export default function Footer() {
   return (
     <footer className="bg-black text-white">
       {/* CTA Banner */}
-      <div className="bg-lime-400 py-12">
+      {/* <div className="bg-lime-400 py-12">
         <div className="max-w-[1400px] mx-auto px-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <h3 className="text-black font-black text-2xl mb-1">Ready to Power the Future?</h3>
@@ -39,7 +69,7 @@ export default function Footer() {
             </Link>
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* Main footer */}
       <div className="max-w-[1400px] mx-auto px-8 py-16">
@@ -75,10 +105,10 @@ export default function Footer() {
               </h4>
               <ul className="space-y-2.5">
                 {links.map((link) => (
-                  <li key={link}>
-                    <a href="#" className="text-gray-500 text-xs hover:text-lime-400 transition-colors duration-200 hover:pl-1 block transition-all">
-                      {link}
-                    </a>
+                  <li key={link.name}>
+                    <Link to={link.path} className="text-gray-400 text-sm font-medium hover:text-lime-400 transition-colors duration-200 hover:pl-1 block transition-all">
+                      {link.name}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -87,30 +117,39 @@ export default function Footer() {
         </div>
 
         {/* Contact bar */}
-        <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <div className="flex items-start gap-3">
-            <MapPin size={16} className="text-lime-400 mt-0.5 flex-shrink-0" />
+            <MapPin size={18} className="text-lime-400 mt-0.5 flex-shrink-0" />
             <div>
-              <div className="text-white font-semibold text-xs mb-1">Headquarters</div>
-              <div className="text-gray-500 text-xs leading-relaxed">
-                ACWA Power, Kingdom Tower<br />
-                P.O. Box 30582<br />
-                Riyadh, Saudi Arabia 11564
+              <div className="text-white font-bold text-sm mb-2 border-b border-white/20 pb-2 pr-4 inline-block">Headquarters</div>
+              <div className="text-gray-300 text-sm font-medium leading-relaxed">
+                Kingdom Tower, Riyadh<br />
+                Saudi Arabia.
               </div>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <Phone size={16} className="text-lime-400 mt-0.5 flex-shrink-0" />
+            <MapPin size={18} className="text-lime-400 mt-0.5 flex-shrink-0" />
             <div>
-              <div className="text-white font-semibold text-xs mb-1">Phone</div>
-              <div className="text-gray-500 text-xs">043709400</div>
+              <div className="text-white font-bold text-sm mb-2 border-b border-white/20 pb-2 pr-4 inline-block">Address</div>
+              <div className="text-gray-300 text-sm font-medium leading-relaxed">
+                The One Tower - Al Thanyah First -<br />
+                Al Barsha Heights - Dubai
+              </div>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <Mail size={16} className="text-lime-400 mt-0.5 flex-shrink-0" />
+            <Phone size={18} className="text-lime-400 mt-0.5 flex-shrink-0" />
             <div>
-              <div className="text-white font-semibold text-xs mb-1">Email</div>
-              <div className="text-gray-500 text-xs">info@acwapower.me</div>
+              <div className="text-white font-bold text-sm mb-1 border-b border-white/20 pb-2 pr-4 inline-block">Phone</div>
+              <a href="tel:047076591" className="text-gray-300 text-sm font-medium hover:text-lime-400 transition-colors block mt-1">047076591</a>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <Mail size={18} className="text-lime-400 mt-0.5 flex-shrink-0" />
+            <div>
+              <div className="text-white font-bold text-sm mb-1 border-b border-white/20 pb-2 pr-4 inline-block">Mail Id</div>
+              <a href="mailto:info@acwapower.me" className="text-gray-300 text-sm font-medium hover:text-lime-400 transition-colors block mt-1">info@acwapower.me</a>
             </div>
           </div>
         </div>

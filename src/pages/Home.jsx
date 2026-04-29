@@ -8,6 +8,7 @@ import Sustainability from '../components/Sustainability';
 import News from '../components/News';
 import Investors from '../components/Investors';
 import Careers from '../components/Careers';
+import HomeContact from '../components/HomeContact';
 
 export default function Home() {
   return (
@@ -21,6 +22,7 @@ export default function Home() {
       <News />
       <Investors />
       <Careers />
+      <HomeContact />
     </>
   );
 }
